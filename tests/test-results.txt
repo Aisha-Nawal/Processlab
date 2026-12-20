@@ -1,0 +1,20 @@
+✔ FCFS matches the hand-worked workload (5.523707ms)
+✔ SJF selects shortest arrived job, not the globally shortest unavailable job (0.414946ms)
+✔ SRTF preempts at new arrivals with shorter remaining work (0.35877ms)
+✔ Round Robin puts new arrivals before a process requeued at a boundary (0.20326ms)
+✔ Round Robin sample has exact expected schedule and metrics (1.30033ms)
+✔ Priority is non-preemptive and smaller numbers are higher priority (0.275254ms)
+✔ Initial and intermediate idle gaps are included in elapsed time (1.159507ms)
+✔ Single process, RR merged slices and actual dispatches (2.938603ms)
+✔ Ties follow arrival then input order (0.362257ms)
+✔ Invalid inputs are rejected (1.120215ms)
+✔ Calling all algorithms does not mutate the input (1.212917ms)
+✔ Randomized invariant checks: 100 workloads x five policies (84.994774ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 642.635888

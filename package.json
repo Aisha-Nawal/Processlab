@@ -1,0 +1,8 @@
+{
+  "name": "processlab-cpu-scheduling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free CPU scheduling simulator for CSE323.",
+  "scripts": {"test": "node --test tests/scheduler.test.js", "compare": "node cli.js"},
+  "engines": {"node": ">=18"}
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive operating systems CPU scheduling project for CSE323. Compare five algorithms using a visual timeline and performance metrics.">
+<title>ProcessLab — CPU Scheduling</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="scheduler.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark">▥</span><div>ProcessLab <span>CPU scheduling simulator</span></div></div><nav><a href="#simulator">Simulator</a><a href="#comparison">Comparison</a><a href="#demo">Demo</a></nav><span class="course">CSE323 · SEC 06</span></header>
+<main>
+<section class="intro" id="simulator"><div><h1>See how the CPU decides.</h1><p>Build a process workload, simulate scheduling policies, and compare their measured performance.</p></div><button id="sample" class="secondary">Load sample workload</button></section>
+<div class="workspace">
+<section class="panel input-panel"><div class="panel-heading"><div><h2>Process workload</h2><p>Time in integer simulation units</p></div><button id="add" class="secondary small">+ Add process</button></div>
+<div class="table-wrap"><table class="editable"><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="inputRows"></tbody></table></div>
+<div class="settings"><label>Scheduling algorithm<select id="algorithm"><option value="fcfs">First Come, First Served (FCFS)</option><option value="sjf">Shortest Job First (SJF)</option><option value="srtf">Shortest Remaining Time First (SRTF)</option><option value="rr" selected>Round Robin (RR)</option><option value="priority">Priority (non-preemptive)</option></select></label><label id="quantumLabel">Time quantum <input id="quantum" type="number" min="1" max="1000" step="1" value="2"></label></div>
+<div class="hint" id="hint"></div>
+<div class="actions"><button id="run" class="primary">▶ Run simulation</button><button id="reset" class="secondary">Reset</button></div>
+<p id="error" role="alert" class="error" hidden></p><p id="status" aria-live="polite" class="status"></p></section>
+<section class="panel timeline-panel"><div class="panel-heading"><div><h2>CPU timeline</h2><p id="algorithmName">Round Robin</p></div><button id="csv" class="secondary small">↓ Export CSV</button></div>
+<div class="stats"><div><span>Avg. waiting</span><strong id="waiting">—</strong><small>units</small></div><div><span>Avg. turnaround</span><strong id="turnaround">—</strong><small>units</small></div><div><span>Avg. response</span><strong id="response">—</strong><small>units</small></div><div><span>CPU utilization</span><strong id="utilization">—</strong><small>of elapsed time</small></div></div>
+<div class="gantt-heading"><h3>Gantt chart</h3><span id="elapsed"></span></div><div class="timeline-scroll"><div id="timeline" aria-label="CPU Gantt chart"></div></div><div id="legend" class="legend"></div>
+<div class="meta"><div><b id="busy"></b><span>Busy time</span></div><div><b id="idle"></b><span>Idle time</span></div><div><b id="throughput"></b><span>Throughput</span></div><div><b id="switches"></b><span>Process switches</span></div></div>
+<p class="note">Adjacent execution slices for the same process are merged. Context-switch overhead is assumed to be zero.</p></section>
+</div>
+<section class="panel results"><div class="panel-heading"><div><h2>Process results</h2><p>Completion and performance by process</p></div></div><div class="table-wrap"><table><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>First start</th><th>Completion</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr></thead><tbody id="resultRows"></tbody></table></div></section>
+<section class="panel comparison" id="comparison"><div class="panel-heading"><div><h2>Compare scheduling policies</h2><p>Same workload, all five algorithms</p></div><label class="metric-label">Metric <select id="metric"><option value="averageWaiting">Average waiting</option><option value="averageTurnaround">Average turnaround</option><option value="averageResponse">Average response</option><option value="contextSwitches">Process switches</option></select></label></div><div id="bars"></div><div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Avg. waiting</th><th>Avg. turnaround</th><th>Avg. response</th><th>Switches</th><th>CPU utilization</th></tr></thead><tbody id="compareRows"></tbody></table></div><p class="note">Lower waiting, turnaround and response times are generally better. There is no universally best policy.</p></section>
+<section class="panel about"><h2>How it works</h2><div class="formula-grid"><div><strong>Turnaround</strong><code>Completion − Arrival</code></div><div><strong>Waiting</strong><code>Turnaround − Burst</code></div><div><strong>Response</strong><code>First start − Arrival</code></div><div><strong>Utilization</strong><code>Busy / elapsed × 100%</code></div></div><p class="note">This is a single-CPU educational model; each process has one CPU burst. Priority 1 is highest. Ties follow arrival time and input order. Round Robin admits newly arrived processes before re-queuing an unfinished process.</p></section>
+<section class="panel video" id="demo"><h2>Project demo</h2><p>A guided demonstration of ProcessLab, its scheduling engine, and the results.</p><video controls preload="metadata" poster="assets/demo-poster.png" src="assets/processlab-demo.mp4">Your browser does not support embedded video. <a href="assets/processlab-demo.mp4">Download the demo.</a></video><p><a href="assets/processlab-demo.mp4" download>Download demo video</a></p></section>
+</main><footer>ProcessLab · Operating Systems (CSE323) · Aisha Nawal · Section 06</footer>
+</body></html>
